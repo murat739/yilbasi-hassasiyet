@@ -5,12 +5,13 @@ Yalnızca Türkçe arayüz, doğrudan seçili modül görünümü, her modül ku
 """
 
 from typing import Callable, Dict, List, Sequence
+import html
 import streamlit as st
 
 
 # Sayfa Yapılandırması
 st.set_page_config(
-    page_title="Yılbaşı ve Kültürel Hassasiyetler",
+    page_title="YILBAŞI VE KÜLTÜREL HASSASİYETLER",
     page_icon="🧭",
     layout="wide",
     initial_sidebar_state="collapsed",
@@ -33,42 +34,165 @@ st.markdown(
     .main { background-color: #f8fafc; }
     .stApp { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
 
+    /* Açık, gözü yormayan Büyük Hareketli Kum Saati Bannerı */
+    .kum-saati-banner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        background: linear-gradient(135deg, #faf6ef 0%, #f3ece0 55%, #ebe2d2 100%);
+        border: 2px solid #c9a66b;
+        border-left: 7px solid #9a6b38;
+        border-radius: 14px;
+        padding: 18px 26px;
+        margin-bottom: 16px;
+        box-shadow: 0 6px 18px rgba(122, 92, 46, 0.10);
+        color: #2f2a24;
+    }
+    .kum-saati-metin h2 {
+        margin: 0 0 8px 0;
+        font-size: 21px;
+        font-weight: 800;
+        color: #6b441a;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    .kum-saati-metin p {
+        margin: 0;
+        font-size: 13.5px;
+        font-weight: 700;
+        color: #3f372e;
+        line-height: 1.6;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+    }
+    .kum-saati-sahne {
+        flex: 0 0 150px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .kum-saati-svg {
+        width: 128px;
+        height: 176px;
+        overflow: visible;
+        transform-origin: 64px 88px;
+        animation: kum-saati-cevir 16s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+    }
+    @keyframes kum-saati-cevir {
+        0%, 42%   { transform: rotate(0deg); }
+        50%, 92%  { transform: rotate(180deg); }
+        100%      { transform: rotate(360deg); }
+    }
+    .ust-kum-poligon {
+        transform-origin: 64px 78px;
+        animation: ust-kum-azal 16s linear infinite;
+    }
+    @keyframes ust-kum-azal {
+        0%        { transform: scaleY(1); }
+        42%, 50%  { transform: scaleY(0.08); }
+        51%       { transform: scaleY(1); }
+        92%, 100% { transform: scaleY(0.08); }
+    }
+    .alt-kum-poligon {
+        transform-origin: 64px 146px;
+        animation: alt-kum-yuksel 16s linear infinite;
+    }
+    @keyframes alt-kum-yuksel {
+        0%        { transform: scaleY(0.12); }
+        42%, 50%  { transform: scaleY(1); }
+        51%       { transform: scaleY(0.12); }
+        92%, 100% { transform: scaleY(1); }
+    }
+    .kum-akisi {
+        stroke-dasharray: 8 10;
+        animation: kum-akis-cizgi 0.45s linear infinite;
+    }
+    @keyframes kum-akis-cizgi {
+        from { stroke-dashoffset: 0; }
+        to   { stroke-dashoffset: -18; }
+    }
+    @media (max-width: 768px) {
+        .kum-saati-banner { flex-direction: column; text-align: center; }
+    }
+
+    /* Açık, gözü yormayan Hadis-i Şerif Kayan Yazı Bandı */
+    .hadis-marquee-wrap {
+        width: 100%;
+        overflow: hidden;
+        background: linear-gradient(90deg, #eef4fb 0%, #e2ecf8 50%, #eef4fb 100%);
+        color: #1e3a5f;
+        border: 2px solid #93b4d8;
+        border-radius: 10px;
+        padding: 11px 0;
+        margin-bottom: 16px;
+        box-shadow: 0 3px 10px rgba(30, 58, 95, 0.08);
+        position: relative;
+    }
+    .hadis-marquee-track {
+        display: inline-flex;
+        white-space: nowrap;
+        will-change: transform;
+        animation: hadis-kaydir 44s linear infinite;
+    }
+    .hadis-marquee-wrap:hover .hadis-marquee-track {
+        animation-play-state: paused;
+    }
+    .hadis-marquee-item {
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+        padding: 0 38px;
+        color: #163252;
+        text-transform: uppercase;
+    }
+    @keyframes hadis-kaydir {
+        0%   { transform: translateX(0%); }
+        100% { transform: translateX(-50%); }
+    }
+
     /* Üstteki 6 modül butonunun her birine ayrı renk */
     [class*="st-key-yilbasi_modul_secim_btn_0"] button {
         background-color: #fef3c7 !important;
         color: #78350f !important;
         border: 2px solid #d97706 !important;
         font-weight: 700 !important;
+        text-transform: uppercase !important;
     }
     [class*="st-key-yilbasi_modul_secim_btn_1"] button {
         background-color: #dcfce7 !important;
         color: #14532d !important;
         border: 2px solid #16a34a !important;
         font-weight: 700 !important;
+        text-transform: uppercase !important;
     }
     [class*="st-key-yilbasi_modul_secim_btn_2"] button {
         background-color: #dbeafe !important;
         color: #1e3a8a !important;
         border: 2px solid #2563eb !important;
         font-weight: 700 !important;
+        text-transform: uppercase !important;
     }
     [class*="st-key-yilbasi_modul_secim_btn_3"] button {
         background-color: #f3e8ff !important;
         color: #581c87 !important;
         border: 2px solid #9333ea !important;
         font-weight: 700 !important;
+        text-transform: uppercase !important;
     }
     [class*="st-key-yilbasi_modul_secim_btn_4"] button {
         background-color: #ffe4e6 !important;
         color: #881337 !important;
         border: 2px solid #e11d48 !important;
         font-weight: 700 !important;
+        text-transform: uppercase !important;
     }
     [class*="st-key-yilbasi_modul_secim_btn_5"] button {
         background-color: #ccfbf1 !important;
         color: #134e4a !important;
         border: 2px solid #0d9488 !important;
         font-weight: 700 !important;
+        text-transform: uppercase !important;
     }
 
     /* Seçili (aktif) modül butonu vurgusu */
@@ -134,16 +258,18 @@ st.markdown(
     }
 
     .panel-heading {
-        font-size: 26px;
+        font-size: 24px;
         font-weight: 800;
         color: #0f172a;
         margin: 0 0 8px 0;
-        line-height: 1.25;
+        line-height: 1.3;
+        text-transform: uppercase;
     }
     .panel-caption {
         font-size: 13.5px;
         color: #334155;
         margin: 0 0 16px 0;
+        text-transform: uppercase;
     }
 
     .legal-box {
@@ -158,6 +284,7 @@ st.markdown(
         margin-bottom: 14px;
         box-shadow: 0 1px 3px rgba(0,0,0,0.05);
         line-height: 1.65;
+        text-transform: uppercase;
     }
     .legal-title {
         color: #7c5228;
@@ -165,55 +292,26 @@ st.markdown(
         font-size: 15px;
         letter-spacing: 0.3px;
         margin-bottom: 10px;
+        text-transform: uppercase;
     }
     .legal-box p { margin: 0 0 10px 0; }
     .legal-box p:last-child { margin-bottom: 0; }
 
-    .neden-box {
+    .neden-box, .ayet-box, .hadis-box, .bediuzzaman-box, .akif-box {
         background-color: #ffffff;
-        border-left: 5px solid #d97706;
         padding: 15px;
         border-radius: 6px;
         margin-bottom: 14px;
         line-height: 1.6;
         box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+        text-transform: uppercase;
     }
-    .ayet-box {
-        background-color: #ffffff;
-        border-left: 5px solid #16a34a;
-        padding: 15px;
-        border-radius: 6px;
-        margin-bottom: 14px;
-        line-height: 1.6;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.06);
-    }
-    .hadis-box {
-        background-color: #ffffff;
-        border-left: 5px solid #2563eb;
-        padding: 15px;
-        border-radius: 6px;
-        margin-bottom: 14px;
-        line-height: 1.6;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.06);
-    }
-    .bediuzzaman-box {
-        background-color: #ffffff;
-        border-left: 5px solid #9333ea;
-        padding: 15px;
-        border-radius: 6px;
-        margin-bottom: 14px;
-        line-height: 1.6;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.06);
-    }
-    .akif-box {
-        background-color: #ffffff;
-        border-left: 5px solid #e11d48;
-        padding: 15px;
-        border-radius: 6px;
-        margin-bottom: 14px;
-        line-height: 1.6;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.06);
-    }
+    .neden-box { border-left: 5px solid #d97706; }
+    .ayet-box { border-left: 5px solid #16a34a; }
+    .hadis-box { border-left: 5px solid #2563eb; }
+    .bediuzzaman-box { border-left: 5px solid #9333ea; }
+    .akif-box { border-left: 5px solid #e11d48; }
+
     .alim-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -229,6 +327,7 @@ st.markdown(
         box-shadow: 0 1px 3px rgba(0,0,0,0.08);
         border-top: 4px solid #0d9488;
         line-height: 1.6;
+        text-transform: uppercase;
     }
     </style>
 
@@ -251,9 +350,105 @@ st.markdown(
 )
 
 
+def tr_upper(metin: str) -> str:
+    """Türkçe karakter kurallarına (i -> İ, ı -> I) uygun büyük harf dönüşümü."""
+    return metin.replace("i", "İ").replace("ı", "I").upper()
+
+
+LEGAL_WARNING = """
+<div class="legal-title">⚖️ KAYNAKÇA, YAPAY ZEKÂ VE YASAL BİLGİLENDİRME</div>
+<p>BU PLATFORMDA SUNULAN KUR'AN-I KERİM MEALLERİ, AÇIKLAMALAR VE HADİS-İ ŞERİF RİVAYETLERİ KONUYLA İLİŞKİLİ OLARAK YAPAY ZEKÂ DESTEKLİ SİSTEMLER TARAFINDAN DERLENMİŞ, SEÇİLMİŞ VEYA EŞLEŞTİRİLMİŞTİR. AYET MEALLERİNDE BAŞTA DİYANET İŞLERİ BAŞKANLIĞI YAYINLARI OLMAK ÜZERE İLGİLİ İÇERİKLERİN HEMEN ALTINDA BELİRTİLEN KAYNAKLARDAN ALINTI YAPILMAKTA VE YARARLANILMAKTADIR. HADİS-İ ŞERİFLER VE DİĞER RİVAYETLERDE İSE HER BİR METNİN ALTINDA YER ALAN KAYNAK BİLGİSİ ESAS ALINMAKTADIR. YAPAY ZEKÂ TARAFINDAN YAPILAN EŞLEŞTİRME, ÖZETLEME VEYA KAYNAK YÖNLENDİRMELERİNDE BAĞLAM, TERCÜME, HADİS NUMARASI, SIHHAT DERECESİ YA DA ATIF HATALARI OLUŞABİLİR. METİNLERİN ORİJİNAL BAĞLAMI, TEFSİR/ŞERH AÇIKLAMALARI VE İLMÎ DOĞRULUĞU İÇİN HER ZAMAN İLGİLİ TEMEL ESERLERE VE YETKİLİ DİNÎ/RESMÎ KAYNAKLARA BAŞVURULMASI TAVSİYE EDİLİR.</p>
+<p>BU SİTE YALNIZCA BİLGİLENDİRME, ARAŞTIRMA VE ÖN İNCELEME AMAÇLI BİR DERLEME ARACIDIR; RESMÎ FETVA, İLMÎ HÜKÜM VEYA BAĞLAYICI DİNÎ TAVSİYE NİTELİĞİ TAŞIMAZ. BİLGİ PAYLAŞIMI AMAÇLIDIR; TİCARETİ YAPILMAZ. İZİNSİZ KOPYALANAMAZ VE FARKLI BİR AMAÇLA KULLANILAMAZ. İÇERİKLERİN KULLANIMINDAN VEYA OLASI YORUM/EKSİKLİKLERDEN DOĞABİLECEK DOĞRUDAN YA DA DOLAYLI HİÇBİR ZARARDAN YAZILIM GELİŞTİRİCİ SORUMLU TUTULAMAZ.</p>
+"""
+
+INFO_NOTE = tr_upper(
+    "💡 Bilgi Notu: Uygulama bulut sunucularda barındırıldığında uyku moduna geçebilir. "
+    "'Yes, get this app back up!' butonuna tıklayarak tekrar aktifleştirebilirsiniz."
+)
+
+HADISLER_LISTESI = [
+    (
+        "1. Benzeşme İlkesi",
+        "“Kim bir kavme benzeşirse, o ondandır.”",
+        "Ebû Dâvûd, Libâs, 4 (Hadis no: 4031)",
+    ),
+    (
+        "2. Önceki Milletlerin Yoluna Uyma",
+        "“Andolsun ki siz, sizden önceki milletlerin yollarına karış karış, adım adım uyacaksınız. Hatta onlar bir keler deliğine girseler, siz de onların arkasından gireceksiniz.” Sahabeler sordu: “Ya Resulallah, bunlar Yahudi ve Hristiyanlar mı?” Peygamberimiz: “Ya kim olacak?” buyurdu.",
+        "Buhârî, Enbiyâ, 50; İ'tisâm, 14; Müslim, İlim, 6",
+    ),
+    (
+        "3. Sünnete Sarılma ve Bid'at",
+        "“Sözlerin en hayırlısı Allah'ın kitabıdır. Yolların en hayırlısı Muhammed'in yoludur. İşlerin en kötüleri ise sonradan çıkarılan bid'atlardır. Her bid'at dalalettir.”",
+        "Müslim, Cum'a, 43 (Hadis no: 867)",
+    ),
+]
+
+
+def buyuk_kum_saati_bandi() -> None:
+    """Açık zeminde zamanın geçtiğini gösteren büyük ve hareketli kum saati."""
+    st.markdown(
+        """
+        <div class="kum-saati-banner">
+            <div class="kum-saati-metin">
+                <h2>⏳ ÖMÜR SERMAYESİ VE GEÇEN ZAMAN</h2>
+                <p>
+                    ZAMAN DURMAKSIZIN AKMAKTADIR; HER GEÇEN AN GERİ DÖNMEZ. İSLAMÎ MUHASEBE VE KÜLTÜREL ŞUUR,
+                    ÖMRÜ GAFLET VE TAKLİTÇİLİKLE DEĞİL, HAKİKAT VE SORUMLULUK BİLİNCİYLE DEĞERLENDİRMEYİ ÖĞÜTLER.
+                </p>
+            </div>
+            <div class="kum-saati-sahne" aria-label="HAREKETLİ KUM SAATİ">
+                <svg class="kum-saati-svg" viewBox="0 0 128 176" role="img">
+                    <defs>
+                        <linearGradient id="camParlaklik" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.75" />
+                            <stop offset="50%" stop-color="#fefcf7" stop-opacity="0.35" />
+                            <stop offset="100%" stop-color="#d6c7ae" stop-opacity="0.65" />
+                        </linearGradient>
+                        <linearGradient id="kumRengi" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#e5b869" />
+                            <stop offset="100%" stop-color="#9a6b38" />
+                        </linearGradient>
+                    </defs>
+                    <rect x="14" y="8" width="100" height="14" rx="5" fill="#8c5e2b" stroke="#c9a66b" stroke-width="2" />
+                    <rect x="14" y="154" width="100" height="14" rx="5" fill="#8c5e2b" stroke="#c9a66b" stroke-width="2" />
+                    <path d="M26 22 H102 C102 62, 74 78, 64 88 C74 98, 102 114, 102 154 H26 C26 114, 54 98, 64 88 C54 78, 26 62, 26 22 Z"
+                          fill="url(#camParlaklik)" stroke="#7c5228" stroke-width="3" />
+                    <polygon class="ust-kum-poligon" points="34,32 94,32 64,84" fill="url(#kumRengi)" />
+                    <line class="kum-akisi" x1="64" y1="84" x2="64" y2="148" stroke="#b47b38" stroke-width="4" stroke-linecap="round" />
+                    <polygon class="alt-kum-poligon" points="32,148 96,148 64,114" fill="url(#kumRengi)" />
+                </svg>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def hadis_kayan_yazi_bandi() -> None:
+    """HADISLER_LISTESI içindeki hadis-i şerifleri büyük harf kayan yazı olarak gösterir."""
+    parcalar = "".join(
+        f'<span class="hadis-marquee-item">⚡ {html.escape(tr_upper(baslik))}: '
+        f'{html.escape(tr_upper(metin))} '
+        f'({html.escape(tr_upper(kaynak))})</span>'
+        for baslik, metin, kaynak in HADISLER_LISTESI
+    )
+    st.markdown(
+        f"""
+        <div class="hadis-marquee-wrap" aria-label="HADİS-İ ŞERİF KAYAN YAZI">
+            <div class="hadis-marquee-track">
+                {parcalar}
+                {parcalar}
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
 def modul_secim_cubugu(
     bolumler: Sequence[Dict[str, str]],
-    baslik: str = "Modüller",
+    baslik: str = "MODÜLLER",
     anahtar: str = "yilbasi_modul_secim",
 ) -> int:
     if not bolumler:
@@ -264,14 +459,14 @@ def modul_secim_cubugu(
         st.session_state[k_aktif] = 0
 
     with st.container(border=True):
-        st.markdown(f"**{baslik}**")
+        st.markdown(f"**{tr_upper(baslik)}**")
         cols = st.columns(3)
         for idx, b in enumerate(bolumler):
             col = cols[idx % 3]
             secili = st.session_state[k_aktif] == idx
             with col:
                 if st.button(
-                    f"{'● ' if secili else ''}{b['ad']}",
+                    f"{'● ' if secili else ''}{tr_upper(b['ad'])}",
                     key=f"{anahtar}_btn_{idx}",
                     type="primary" if secili else "secondary",
                     use_container_width=True,
@@ -284,12 +479,12 @@ def modul_secim_cubugu(
 
 
 MENU_OPTIONS: List[str] = [
-    "🛑 Neden Kutlanmamalı? (Gerekçeler)",
-    "📖 Ayetler ve DİB Meali",
-    "⚡ Hadis-i Şerifler ve Benzeşmeme",
-    "📚 Bediüzzaman Hazretleri",
-    "🖋️ Mehmet Akif Ersoy",
-    "🌟 İslam Âlimlerinin Görüşleri",
+    "🛑 NEDEN KUTLANMAMALI? (GEREKÇELER)",
+    "📖 AYETLER VE DİB MEALİ",
+    "⚡ HADİS-İ ŞERİFLER VE BENZEŞMEME",
+    "📚 BEDİÜZZAMAN HAZRETLERİ",
+    "🖋️ MEHMET AKİF ERSOY",
+    "🌟 İSLAM ÂLİMLERİNİN GÖRÜŞLERİ",
 ]
 
 BOLUM_META: List[Dict[str, str]] = [
@@ -301,65 +496,54 @@ BOLUM_META: List[Dict[str, str]] = [
     {"id": "bolum-6", "ad": MENU_OPTIONS[5]},
 ]
 
-LEGAL_WARNING = """
-<div class="legal-title">⚖️ KAYNAKÇA, YAPAY ZEKÂ VE YASAL BİLGİLENDİRME</div>
-<p>Bu platformda sunulan Kur'an-ı Kerim mealleri, açıklamalar ve hadis-i şerif rivayetleri konuyla ilişkili olarak yapay zekâ destekli sistemler tarafından derlenmiş, seçilmiş veya eşleştirilmiştir. Ayet meallerinde başta Diyanet İşleri Başkanlığı yayınları olmak üzere ilgili içeriklerin hemen altında belirtilen kaynaklardan alıntı yapılmakta ve yararlanılmaktadır. Hadis-i şerifler ve diğer rivayetlerde ise her bir metnin altında yer alan kaynak bilgisi esas alınmaktadır. Yapay zekâ tarafından yapılan eşleştirme, özetleme veya kaynak yönlendirmelerinde bağlam, tercüme, hadis numarası, sıhhat derecesi ya da atıf hataları oluşabilir. Metinlerin orijinal bağlamı, tefsir/şerh açıklamaları ve ilmî doğruluğu için her zaman ilgili temel eserlere ve yetkili dinî/resmî kaynaklara başvurulması tavsiye edilir.</p>
-<p>Bu site yalnızca bilgilendirme, araştırma ve ön inceleme amaçlı bir derleme aracıdır; resmî fetva, ilmî hüküm veya bağlayıcı dinî tavsiye niteliği taşımaz. Bilgi paylaşımı amaçlıdır; ticareti yapılmaz. İzinsiz kopyalanamaz ve farklı bir amaçla kullanılamaz. İçeriklerin kullanımından veya olası yorum/eksikliklerden doğabilecek doğrudan ya da dolaylı hiçbir zarardan yazılım geliştirici sorumlu tutulamaz.</p>
-"""
-
-INFO_NOTE = (
-    "💡 Bilgi Notu: Uygulama bulut sunucularda barındırıldığında uyku moduna geçebilir. "
-    "'Yes, get this app back up!' butonuna tıklayarak tekrar aktifleştirebilirsiniz."
-)
-
 
 def mod_neden_kutlanmamali() -> None:
-    html = """
+    html_icerik = """
     <div class="mod-panel-0">
-        <div class="panel-heading">🛑 Miladi Yılbaşı ve Noel Kutlamaları Neden Yapılmamalıdır?</div>
+        <div class="panel-heading">🛑 MİLADİ YILBAŞI VE NOEL KUTLAMALARI NEDEN YAPILMAMALIDIR?</div>
         <div class="neden-box">
-            <b>1. Akidevi Esaslar ve Kültürel Kökenler:</b><br>
-            Miladi yılbaşı kutlamaları; Noel kültürü, çam süsleme, Noel baba figürü gibi Hristiyanlık ve eski geleneklerle ilişkilendirilen unsurları barındırır. Bu kutlamaların yapılmaması, Müslümanların kendi inanç ve ibadet/bayram esaslarını koruması ile ilgilidir.
+            <b>1. AKİDEVİ ESASLAR VE KÜLTÜREL KÖKENLER:</b><br>
+            MİLADİ YILBAŞI KUTLAMALARI; NOEL KÜLTÜRÜ, ÇAM SÜSLEME, NOEL BABA FİGÜRÜ GİBİ HRİSTİYANLIK VE ESKİ GELENEKLERLE İLİŞKİLENDİRİLEN UNSURLARI BARINDIRIR. BU KUTLAMALARIN YAPILMAMASI, MÜSLÜMANLARIN KENDİ İNANÇ VE İBADET/BAYRAM ESASLARINI KORUMASI İLE İLGİLİDİR.
         </div>
         <div class="neden-box">
-            <b>2. Kültürel Kimlik ve Benzeşmeme İlkesi:</b><br>
-            İslam, Müslümanların kendine has bir şahsiyet sahibi olmasını öğütler. "Kim bir kavme benzeşirse o ondandır" ilkesi gereği Müslümanların kendi dinî ve kültürel çizgilerini korumaları esastır.
+            <b>2. KÜLTÜREL KİMLİK VE BENZEŞMEME İLKESİ:</b><br>
+            İSLAM, MÜSLÜMANLARIN KENDİNE HAS BİR ŞAHSİYET SAHİBİ OLMASINI ÖĞÜTLER. "KİM BİR KAVME BENZEŞİRSE O ONDANDIR" İLKESİ GEREĞİ MÜSLÜMANLARIN KENDİ DİNÎ VE KÜLTÜREL ÇİZGİLERİNİ KORUMALARI ESASDIR.
         </div>
         <div class="neden-box">
-            <b>3. İsraf, Kumar (Piyango) ve Alkol:</b><br>
-            Yılbaşı geceleri piyango (kumar), alkol, israf ve ölçüsüz eğlencelerin yaygınlaşabildiği ortamlara zemin hazırlar; Müslümanların bu tür aşırılıklardan uzak durması gerekir.
+            <b>3. İSRAF, KUMAR (PİYANGO) VE ALKOL:</b><br>
+            YILBAŞI GECELERİ PİYANGO (KUMAR), ALKOL, İSRAF VE ÖLÇÜSÜZ EĞLENCELERİN YAYGINLAŞABİLDİĞİ ORTAMLARA ZEMİN HAZIRLAR; MÜSLÜMANLARIN BU TÜR AŞIRILIKLARDAN UZAK DURMASI GEREKİR.
         </div>
     </div>
     """
-    st.markdown(html, unsafe_allow_html=True)
+    st.markdown(html_icerik, unsafe_allow_html=True)
 
 
 def mod_ayetler() -> None:
     ayetler_listesi = [
         (
-            "Furkân Suresi, 72. Ayet",
-            "“Onlar yalan yere şahitlik etmezler; boş ve anlamsız şeylerle karşılaştıklarında ise vakarla (oradan) geçip giderler.”",
-            "Diyanet İşleri Başkanlığı Kur'an Yolu Meali",
+            "FURKÂN SURESİ, 72. AYET",
+            "“ONLAR YALAN YERE ŞAHİTLİK ETMEZLER; BOŞ VE ANLAMSIZ ŞEYLERLE KARŞILAŞTIKLARINDA İSE VAKARLA (ORADAN) GEÇİP GİDERLER.”",
+            "DİYANET İŞLERİ BAŞKANLIĞI KUR'AN YOLU MEALİ",
         ),
         (
-            "Câsiye Suresi, 18. Ayet",
-            "“Sonra da seni din hususunda açık bir şeriat (yol) üzere kıldık; artık sen ona uy, bilmeyenlerin heveslerine uyma.”",
-            "Diyanet İşleri Başkanlığı Kur'an Yolu Meali",
+            "CÂSİYE SURESİ, 18. AYET",
+            "“SONRA DA SENİ DİN HUSUSUNDA AÇIK BİR ŞERİAT (YOL) ÜZERE KILDIK; ARTIK SEN ONA UY, BİLMEYENLERİN HEVESLERİNE UYMA.”",
+            "DİYANET İŞLERİ BAŞKANLIĞI KUR'AN YOLU MEALİ",
         ),
         (
-            "Âl-i İmrân Suresi, 19. Ayet",
-            "“Şüphesiz Allah katında din İslâm'dır...”",
-            "Diyanet İşleri Başkanlığı Kur'an Yolu Meali",
+            "ÂL-İ İMRÂN SURESİ, 19. AYET",
+            "“ŞÜPHESİZ ALLAH KATINDA DİN İSLÂM'DIR...”",
+            "DİYANET İŞLERİ BAŞKANLIĞI KUR'AN YOLU MEALİ",
         ),
         (
-            "Bakara Suresi, 120. Ayet",
-            "“Sen onların dinlerine uymadıkça ne Yahudiler ne de Hristiyanlar asla senden razı olmazlar...”",
-            "Diyanet İşleri Başkanlığı Kur'an Yolu Meali",
+            "BAKARA SURESİ, 120. AYET",
+            "“SEN ONLARIN DİNLERİNE UYMADIKÇA NE YAHUDİLER NE DE HRİSTİYANLAR ASLA SENDEN RAZI OLMAZLAR...”",
+            "DİYANET İŞLERİ BAŞKANLIĞI KUR'AN YOLU MEALİ",
         ),
         (
-            "Mâide Suresi, 51. Ayet",
-            "“Ey iman edenler! Yahudileri ve Hristiyanları dost (ve veli) edinmeyin. Onlar birbirlerinin dostudurlar. Sizden kim onları dost edinirse şüphesiz o da onlardandır...”",
-            "Diyanet İşleri Başkanlığı Kur'an Yolu Meali",
+            "MÂİDE SURESİ, 51. AYET",
+            "“EY İMAN EDENLER! YAHUDİLERİ VE HRİSTİYANLARI DOST (VE VELİ) EDİNMEYİN. ONLAR BİRBİRLERİNİN DOSTUDURLAR. SİZDEN KİM ONLARI DOST EDİNİRSE ŞÜPHESİZ O DA ONLARDANDIR...”",
+            "DİYANET İŞLERİ BAŞKANLIĞI KUR'AN YOLU MEALİ",
         ),
     ]
     kartlar = "".join(
@@ -367,7 +551,7 @@ def mod_ayetler() -> None:
         <div class="ayet-box">
             <b>📖 {baslik}:</b><br>
             {metin}<br>
-            <small style="color: #047857;"><i>Kaynak: {kaynak}</i></small>
+            <small style="color: #047857;"><i>KAYNAK: {kaynak}</i></small>
         </div>
         """
         for baslik, metin, kaynak in ayetler_listesi
@@ -375,7 +559,7 @@ def mod_ayetler() -> None:
     st.markdown(
         f"""
         <div class="mod-panel-1">
-            <div class="panel-heading">📖 Kur'an-ı Kerim'de Kültürel Benzeşmeme ve Hakikat Ölçüsü (DİB Meali)</div>
+            <div class="panel-heading">📖 KUR'AN-I KERİM'DE KÜLTÜREL BENZEŞMEME VE HAKİKAT ÖLÇÜSÜ (DİB MEALİ)</div>
             {kartlar}
         </div>
         """,
@@ -384,47 +568,20 @@ def mod_ayetler() -> None:
 
 
 def mod_hadisler() -> None:
-    hadisler_listesi = [
-        (
-            "1. Benzeşme İlkesi",
-            "“Kim bir kavme benzeşirse, o ondandır.”",
-            "Ebû Dâvûd, Libâs, 4 (Hadis no: 4031)",
-        ),
-        (
-            "2. Önceki Milletlerin Yoluna Uyma",
-            "“Andolsun ki siz, sizden önceki milletlerin yollarına karış karış, adım adım uyacaksınız. Hatta onlar bir keler deliğine girseler, siz de onların arkasından gireceksiniz.” Sahabeler sordu: “Ya Resulallah, bunlar Yahudi ve Hristiyanlar mı?” Peygamberimiz: “Ya kim olacak?” buyurdu.",
-            "Buhârî, Enbiyâ, 50; İ'tisâm, 14; Müslim, İlim, 6",
-        ),
-        (
-            "3. Sünnete Sarılma ve Bid'at",
-            "“Sözlerin en hayırlısı Allah'ın kitabıdır. Yolların en hayırlısı Muhammed'in yoludur. İşlerin en kötüleri ise sonradan çıkarılan bid'atlardır. Her bid'at dalalettir.”",
-            "Müslim, Cum'a, 43 (Hadis no: 867)",
-        ),
-        (
-            "4. Ehl-i Kitaba Benzememe Hassasiyeti",
-            "“Bizden başkasına benzeyen bizden değildir. Yahudi ve Hristiyanlara benzemeyin...”",
-            "İlgili rivayetlerin benzeşmeme babındaki hadis şerhleri (kaynak teyidi önerilir)",
-        ),
-        (
-            "5. Gaflet ve Özentinin Neticesi",
-            "“Nefsim kudret elinde olan Allah'a yemin ederim ki, sizden öncekilerin âdetlerine uyarsınız.”",
-            "İbn Mâce, Fiten, 17 (muhtasar/anlam rivayeti)",
-        ),
-    ]
     kartlar = "".join(
         f"""
         <div class="hadis-box">
-            <b>⚡ {baslik}:</b><br>
-            <i>{metin}</i><br>
-            <b>Kaynak:</b> {kaynak}
+            <b>⚡ {tr_upper(baslik)}:</b><br>
+            <i>{tr_upper(metin)}</i><br>
+            <b>KAYNAK:</b> {tr_upper(kaynak)}
         </div>
         """
-        for baslik, metin, kaynak in hadisler_listesi
+        for baslik, metin, kaynak in HADISLER_LISTESI
     )
     st.markdown(
         f"""
         <div class="mod-panel-2">
-            <div class="panel-heading">⚡ Hadis-i Şeriflerde Başkalarına Benzeşmeme İlkesi</div>
+            <div class="panel-heading">⚡ HADİS-İ ŞERİFLERDE BAŞKALARINA BENZEŞMEME İLKESİ</div>
             {kartlar}
         </div>
         """,
@@ -458,9 +615,9 @@ def mod_bediuzzaman() -> None:
     kartlar = "".join(
         f"""
         <div class="bediuzzaman-box">
-            <b>{baslik}:</b><br>
-            {aciklama}<br>
-            <small style="color: #6b21a8;">📖 Kaynak: <b>{kaynak}</b></small>
+            <b>{tr_upper(baslik)}:</b><br>
+            {tr_upper(aciklama)}<br>
+            <small style="color: #6b21a8;">📖 KAYNAK: <b>{tr_upper(kaynak)}</b></small>
         </div>
         """
         for baslik, aciklama, kaynak in bediuzzaman_20_ornek
@@ -468,8 +625,8 @@ def mod_bediuzzaman() -> None:
     st.markdown(
         f"""
         <div class="mod-panel-3">
-            <div class="panel-heading">📚 Bediüzzaman Said Nursî Hazretleri'nin Gözüyle Taklitçilik ve Kültürel Yozlaşma</div>
-            <div class="panel-caption">Risale-i Nur Külliyatı ekseninde taklitçilik ve kültürel yozlaşmaya dair 20 başlık (tematik özet).</div>
+            <div class="panel-heading">📚 BEDİÜZZAMAN SAİD NURSÎ HAZRETLERİ'NİN GÖZÜYLE TAKLİTÇİLİK VE KÜLTÜREL YOZLAŞMA</div>
+            <div class="panel-caption">RİSALE-İ NUR KÜLLİYATI EKSENİNDE TAKLİTÇİLİK VE KÜLTÜREL YOZLAŞMAYA DAİR 20 BAŞLIK (TEMATİK ÖZET).</div>
             {kartlar}
         </div>
         """,
@@ -503,9 +660,9 @@ def mod_akif() -> None:
     kartlar = "".join(
         f"""
         <div class="akif-box">
-            <b>{baslik}:</b><br>
-            {icerik}<br><br>
-            <small style="color: #9f1239;">📖 <b>Kaynak / Eser:</b> {kaynak}</small>
+            <b>{tr_upper(baslik)}:</b><br>
+            {tr_upper(icerik)}<br><br>
+            <small style="color: #9f1239;">📖 <b>KAYNAK / ESER:</b> {tr_upper(kaynak)}</small>
         </div>
         """
         for baslik, icerik, kaynak in akif_siir_ve_gorusleri
@@ -513,13 +670,13 @@ def mod_akif() -> None:
     st.markdown(
         f"""
         <div class="mod-panel-4">
-            <div class="panel-heading">🖋️ Mehmet Akif Ersoy'un Batı Taklitçiliği ve Yılbaşı Üzerine Görüşleri</div>
+            <div class="panel-heading">🖋️ MEHMET AKİF ERSOY'UN BATI TAKLİTÇİLİĞİ VE YILBAŞI ÜZERİNE GÖRÜŞLERİ</div>
             <div class="akif-box">
-                <b>Millî Şairimiz Mehmet Akif Ersoy'un Safahat'taki Tahlilleri:</b><br>
-                Mehmet Akif Ersoy, Osmanlı'nın son döneminden Cumhuriyet'in ilk yıllarına kadar toplumun içine düştüğü
-                körü körüne taklitçiliği, yüzeysel özentiyi ve millî/ahlaki köklerden kopuşu sert bir dille eleştiren
-                mütefekkirlerdendir. Akif'in yaklaşımında asıl mesele ilim ve tekniğin alınması değil; ahlaki ölçüler
-                unutularak sefahat ve dış görünüş taklitçiliğine savrulmaktır.
+                <b>MİLLÎ ŞAİRİMİZ MEHMET AKİF ERSOY'UN SAFAHAT'TAKİ TAHLİLLERİ:</b><br>
+                MEHMET AKİF ERSOY, OSMANLI'NIN SON DÖNEMİNDEN CUMHURİYET'İN İLK YILLARINA KADAR TOPLUMUN İÇİNE DÜŞTÜĞÜ
+                KÖRÜ KÖRÜNE TAKLİTÇİLİĞİ, YÜZEYSEL ÖZENTİYİ VE MİLLÎ/AHLAKİ KÖKLERDEN KOPUŞU SERT BİR DİLLE ELEŞTİREN
+                MÜTEFEKKİRLERDENDİR. AKİF'İN YAKLAŞIMINDA ASIL MESELE İLİM VE TEKNİĞİN ALINMASI DEĞİL; AHLAKİ ÖLÇÜLER
+                UNUTULARAK SEFAHAT VE DIŞ GÖRÜNÜŞ TAKLİTÇİLİĞİNE SAVRULMAKTIR.
             </div>
             {kartlar}
         </div>
@@ -554,8 +711,8 @@ def mod_alim_gorusleri() -> None:
     kartlar = "".join(
         f"""
         <div class="veli-card">
-            <b>{baslik}:</b> {icerik}<br>
-            <small style="color: #0f766e;">📖 <b>Kaynak / Eser:</b> {kaynak}</small>
+            <b>{tr_upper(baslik)}:</b> {tr_upper(icerik)}<br>
+            <small style="color: #0f766e;">📖 <b>KAYNAK / ESER:</b> {tr_upper(kaynak)}</small>
         </div>
         """
         for baslik, icerik, kaynak in alim_gorusleri_20
@@ -563,7 +720,7 @@ def mod_alim_gorusleri() -> None:
     st.markdown(
         f"""
         <div class="mod-panel-5">
-            <div class="panel-heading">🌟 İslam Âlimlerinin Yılbaşı ve Noel Kutlamaları Hakkındaki Görüşleri (20 Örnek)</div>
+            <div class="panel-heading">🌟 İSLAM ÂLİMLERİNİN YILBAŞI VE NOEL KUTLAMALARI HAKKINDAKİ GÖRÜŞLERİ (20 ÖRNEK)</div>
             <div class="alim-grid">{kartlar}</div>
         </div>
         """,
@@ -571,11 +728,13 @@ def mod_alim_gorusleri() -> None:
     )
 
 
-st.title("🧭 Yılbaşı ve Kültürel Hassasiyetler")
+st.title("🧭 YILBAŞI VE KÜLTÜREL HASSASİYETLER")
+buyuk_kum_saati_bandi()
+hadis_kayan_yazi_bandi()
 
 secili_idx = modul_secim_cubugu(
     BOLUM_META,
-    baslik="Modüller (Görüntülemek istediğiniz başlığı seçin)",
+    baslik="MODÜLLER (GÖRÜNTÜLEMEK İSTEDİĞİNİZ BAŞLIĞI SEÇİN)",
 )
 
 MODUL_HARITASI: Dict[int, Callable[[], None]] = {
