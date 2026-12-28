@@ -1,1 +1,27 @@
-﻿baslat.bat
+﻿cd "C:\Users\omerg\Desktop\yılbası"
+$content = @"
+baslat.bat
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.streamlit/secrets.toml
+.env
+*.db
+*.sqlite
+*.sqlite3
+*.log
+build/
+dist/
+*.spec
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+"@ -replace "`r`n", "`n"
+$target = Join-Path (Get-Location) ".gitignore"
+[System.IO.File]::WriteAllText($target, $content, [System.Text.UTF8Encoding]::new($false))
+git status
