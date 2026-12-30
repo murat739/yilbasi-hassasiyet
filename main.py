@@ -284,7 +284,7 @@ HADISLER_DATA: List[Tuple[str, str, str]] = [
     ("1. Benzeşme İlkesi", "“Kim bir kavme benzeşirse, o ondandır.”", "Ebû Dâvûd, Libâs, 4 (Hadis no: 4031)"),
     ("2. Önceki Milletlerin Yoluna Uyma", "“Andolsun ki siz, sizden önceki milletlerin yollarına karış karış, adım adım uyacaksınız. Hatta onlar bir keler deliğine girseler, siz de onların arkasından gireceksiniz.”", "Buhârî, Enbiyâ, 50; İ'tisâm, 14; Müslim, İlim, 6"),
     ("3. Sünnete Sarılma ve Bid'at", "“Sözlerin en hayırlısı Allah'ın kitabıdır. Yolların en hayırlısı Muhammed'in yoludur. İşlerin en kötüleri ise sonradan çıkarılan bid'atlardır. Her bid'at dalalettir.”", "Müslim, Cum'a, 43 (Hadis no: 867)"),
-    ("4. Fiten ve Taklit Uyarısı", "“Kıyamete yakın öyle karanlık fitneler olacak ki, kişi mümin olarak sabahlar, kâfir olarak akşamlar...”", "Müslim, Fiten, 116"),
+    ("4. Fitne ve Taklit Uyarısı", "“Kıyamete yakın öyle karanlık fitneler olacak ki, kişi mümin olarak sabahlar, kâfir olarak akşamlar...”", "Müslim, Fiten, 116"),
 ]
 
 BEDIUZZAMAN_DATA: List[Tuple[str, str, str]] = [
@@ -376,10 +376,9 @@ def buyuk_kum_saati_bandi(t: Dict[str, Any]) -> None:
 
 def hadis_kayan_yazi_bandi(t: Dict[str, Any]) -> None:
     parcalar = "".join(
-        f'<span class="hadis-marquee-item">⚡ {html.escape(tr_upper(numara_temizle(baslik)))}: '
-        f'{html.escape(tr_upper(metin))} '
+        f'<span class="hadis-marquee-item">⚡ {html.escape(tr_upper(metin))} '
         f'({html.escape(tr_upper(t["source_label"]))}: {html.escape(kaynak)})</span>'
-        for baslik, metin, kaynak in HADISLER_DATA
+        for _, metin, kaynak in HADISLER_DATA
     )
     st.markdown(
         f'<div class="hadis-marquee-wrap"><div class="hadis-marquee-track">{parcalar}{parcalar}</div></div>',
