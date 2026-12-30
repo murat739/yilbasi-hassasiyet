@@ -1,6 +1,39 @@
-﻿.venv/
+﻿# Sanal ortamlar ve Python önbellekleri
+.venv/
+venv/
+env/
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+
+# Streamlit gizli anahtarları ve yerel ayarları
 .streamlit/secrets.toml
+
+# Veritabanları ve geçici dosyalar
 *.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Windows / IDE / başlatıcı dosyaları
 *.bat
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+*.tmp
+*.temp
+*.log
+
+# Üretilen belge / tablo çıktıları
+*.pdf
+*.docx
+*.xlsx
+*.xls
+*.csv
