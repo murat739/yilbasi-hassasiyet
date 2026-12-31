@@ -1,17 +1,18 @@
 ﻿# -*- coding: utf-8 -*-
 """
-Yılbaşı ve Kültürel Hassasiyetler
-Hızlı akan saat + hareketli kum saati, hadis-i şerif kayan yazı bandı,
-mobil uyumlu 2 sütunlu modül seçici ve Türkçe içerikler.
+Kültürel Hassasiyet
+Hızlı akan saat + sabit çerçeveli hareketli kum saati,
+hadis-i şerif kayan yazı bandı, mobil uyumlu 2 sütunlu modül seçici,
+anında modül açılışı, Ana Sayfa dönüş butonu ve Türkçe içerikler.
 """
 
-from typing import Any, Callable, Dict, List, Sequence, Tuple
+from typing import Any, Callable, Dict, List, Tuple
 import html
 import re
 import streamlit as st
 
 st.set_page_config(
-    page_title="YILBAŞI VE KÜLTÜREL HASSASİYETLER",
+    page_title="Kültürel Hassasiyet",
     page_icon="🧭",
     layout="wide",
     initial_sidebar_state="collapsed",
@@ -41,7 +42,7 @@ st.markdown(
     .main { background-color: #f8fafc; }
     .stApp { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
 
-    /* Banner: Metin solda, Hızlı Saat + Kum Saati sağda yan yana */
+    /* Banner: Sadece tek yazı solda, Hızlı Saat + Sabit Kum Saati sağda */
     .kum-saati-banner {
         display: flex;
         align-items: center;
@@ -57,23 +58,14 @@ st.markdown(
         color: #2f2a24;
     }
     .kum-saati-metin { flex: 1 1 auto; min-width: 0; }
-    .kum-saati-metin h2 {
-        margin: 0 0 6px 0;
-        font-size: clamp(16px, 2.2vw, 22px);
-        font-weight: 800;
-        color: #6b441a;
-        text-transform: uppercase;
-        letter-spacing: 0.4px;
-        line-height: 1.25;
-    }
     .kum-saati-metin p {
         margin: 0;
-        font-size: clamp(12px, 1.4vw, 13.5px);
-        font-weight: 700;
+        font-size: clamp(14px, 2vw, 18px);
+        font-weight: 800;
         color: #3f372e;
-        line-height: 1.55;
+        line-height: 1.5;
         text-transform: uppercase;
-        letter-spacing: 0.25px;
+        letter-spacing: 0.4px;
     }
 
     .zaman-ikilisi {
@@ -110,34 +102,38 @@ st.markdown(
     @keyframes yelkovan-don { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     @keyframes saniye-don { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
+    /* Kum Saati: Gövde sabit, sadece içindeki kum hareketli */
     .kum-saati-svg {
         width: 84px;
         height: 112px;
         overflow: visible;
-        transform-origin: 64px 88px;
-        animation: kum-saati-cevir 16s cubic-bezier(0.65, 0, 0.35, 1) infinite;
     }
-    @keyframes kum-saati-cevir {
-        0%, 42% { transform: rotate(0deg); }
-        50%, 92% { transform: rotate(180deg); }
-        100% { transform: rotate(360deg); }
+    .ust-kum-poligon {
+        transform-origin: 64px 84px;
+        animation: ust-kum-azal 10s linear infinite;
     }
-    .ust-kum-poligon { transform-origin: 64px 78px; animation: ust-kum-azal 16s linear infinite; }
     @keyframes ust-kum-azal {
         0% { transform: scaleY(1); }
-        42%, 50% { transform: scaleY(0.08); }
-        51% { transform: scaleY(1); }
-        92%, 100% { transform: scaleY(0.08); }
+        90% { transform: scaleY(0.05); }
+        100% { transform: scaleY(1); }
     }
-    .alt-kum-poligon { transform-origin: 64px 146px; animation: alt-kum-yuksel 16s linear infinite; }
+    .alt-kum-poligon {
+        transform-origin: 64px 148px;
+        animation: alt-kum-yuksel 10s linear infinite;
+    }
     @keyframes alt-kum-yuksel {
-        0% { transform: scaleY(0.12); }
-        42%, 50% { transform: scaleY(1); }
-        51% { transform: scaleY(0.12); }
-        92%, 100% { transform: scaleY(1); }
+        0% { transform: scaleY(0.08); }
+        90% { transform: scaleY(1); }
+        100% { transform: scaleY(0.08); }
     }
-    .kum-akisi { stroke-dasharray: 8 10; animation: kum-akis-cizgi 0.45s linear infinite; }
-    @keyframes kum-akis-cizgi { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -18; } }
+    .kum-akisi {
+        stroke-dasharray: 8 10;
+        animation: kum-akis-cizgi 0.45s linear infinite;
+    }
+    @keyframes kum-akis-cizgi {
+        from { stroke-dashoffset: 0; }
+        to { stroke-dashoffset: -18; }
+    }
 
     /* Hadis-i Şerif kayan yazı bandı */
     .hadis-marquee-wrap {
@@ -168,12 +164,12 @@ st.markdown(
     }
     @keyframes hadis-kaydir { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
 
-    /* Modül butonları */
+    /* Modül ve Ana Sayfa butonları */
     div[data-testid="stButton"] button {
-        min-height: 48px !important;
+        min-height: 52px !important;
         border-radius: 10px !important;
-        padding: 10px 12px !important;
-        font-size: 12.5px !important;
+        padding: 10px 14px !important;
+        font-size: 13px !important;
         line-height: 1.25 !important;
         white-space: normal !important;
         width: 100% !important;
@@ -184,11 +180,18 @@ st.markdown(
     [class*="st-key-yilbasi_modul_secim_btn_3"] button { background-color: #f3e8ff !important; color: #581c87 !important; border: 2px solid #9333ea !important; font-weight: 700 !important; }
     [class*="st-key-yilbasi_modul_secim_btn_4"] button { background-color: #ffe4e6 !important; color: #881337 !important; border: 2px solid #e11d48 !important; font-weight: 700 !important; }
     [class*="st-key-yilbasi_modul_secim_btn_5"] button { background-color: #ccfbf1 !important; color: #134e4a !important; border: 2px solid #0d9488 !important; font-weight: 700 !important; }
-    div[data-testid="stButton"] button[kind="primary"] { box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.25) !important; transform: translateY(-1px); }
+
+    [class*="st-key-ana_sayfa_don_btn"] button {
+        background-color: #1e293b !important;
+        color: #ffffff !important;
+        border: 2px solid #0f172a !important;
+        font-weight: 800 !important;
+        font-size: 14px !important;
+    }
 
     /* Modül panelleri */
     .mod-panel-0, .mod-panel-1, .mod-panel-2, .mod-panel-3, .mod-panel-4, .mod-panel-5 {
-        border-radius: 12px; padding: 22px 24px; margin-bottom: 18px; color: #1e293b;
+        border-radius: 12px; padding: 22px 24px; margin-bottom: 14px; color: #1e293b;
     }
     .mod-panel-0 { background: linear-gradient(180deg, #fffbeb 0%, #fde68a 100%); border: 2px solid #d97706; border-top: 7px solid #b45309; box-shadow: 0 4px 14px rgba(217, 119, 6, 0.14); }
     .mod-panel-1 { background: linear-gradient(180deg, #f0fdf4 0%, #bbf7d0 100%); border: 2px solid #16a34a; border-top: 7px solid #15803d; box-shadow: 0 4px 14px rgba(22, 163, 74, 0.14); }
@@ -235,7 +238,7 @@ st.markdown(
         .hizli-saat-svg { width: 82px; height: 82px; }
         .kum-saati-svg { width: 72px; height: 96px; }
         .hadis-marquee-item { font-size: 12px; padding: 0 20px; }
-        .mod-panel-0, .mod-panel-1, .mod-panel-2, .mod-panel-3, .mod-panel-4, .mod-panel-5 { padding: 14px; margin-bottom: 14px; }
+        .mod-panel-0, .mod-panel-1, .mod-panel-2, .mod-panel-3, .mod-panel-4, .mod-panel-5 { padding: 14px; margin-bottom: 12px; }
         .legal-box { padding: 14px; font-size: 12.5px; margin-top: 16px; }
         .legal-title { font-size: 14.5px; }
         .neden-box, .ayet-box, .hadis-box, .bediuzzaman-box, .akif-box, .veli-card { padding: 12px; font-size: 13px; margin-bottom: 10px; }
@@ -318,9 +321,8 @@ ALIM_DATA: List[Tuple[str, str, str]] = [
 ]
 
 UI_TEXT: Dict[str, Any] = {
-    "app_title": "🧭 YILBAŞI VE KÜLTÜREL HASSASİYETLER",
-    "banner_title": "⏳ ÖMÜR SERMAYESİ VE GEÇEN ZAMAN",
-    "banner_text": "ZAMAN DURMAKSIZIN AKMAKTADIR; HER GEÇEN AN GERİ DÖNMEZ. BİLİNÇLİ İLETİŞİM, EMPATİ VE ORTAK DEĞERLERLE ÖMRÜ SORUMLULUK BİLİNCİYLE DEĞERLENDİRİN.",
+    "app_title": "🧭 Kültürel Hassasiyet",
+    "banner_text": "ZAMAN DURMAKSIZIN AKMAKTADIR; HER GEÇEN AN GERİ DÖNMEZ.",
     "aria_time_pair": "HIZLI SAAT VE HAREKETLİ KUM SAATİ",
     "aria_fast_clock": "HIZLI AKAN SAAT",
     "aria_hourglass": "HAREKETLİ KUM SAATİ",
@@ -369,7 +371,7 @@ UI_TEXT: Dict[str, Any] = {
 
 def buyuk_kum_saati_bandi(t: Dict[str, Any]) -> None:
     st.markdown(
-        f'<div class="kum-saati-banner"><div class="kum-saati-metin"><h2>{html.escape(t["banner_title"])}</h2><p>{html.escape(t["banner_text"])}</p></div><div class="zaman-ikilisi" aria-label="{html.escape(t["aria_time_pair"])}"><div class="zaman-kutu"><svg class="hizli-saat-svg" viewBox="0 0 120 120" role="img" aria-label="{html.escape(t["aria_fast_clock"])}"><defs><radialGradient id="saatKadran" cx="40%" cy="35%" r="65%"><stop offset="0%" stop-color="#fffdf8" /><stop offset="100%" stop-color="#efe3cb" /></radialGradient></defs><circle cx="60" cy="60" r="54" fill="url(#saatKadran)" stroke="#8c5e2b" stroke-width="4" /><circle cx="60" cy="60" r="46" fill="none" stroke="#c9a66b" stroke-width="1.5" stroke-dasharray="3 6" /><g class="saat-akrep"><line x1="60" y1="60" x2="60" y2="33" stroke="#5c3a16" stroke-width="5" stroke-linecap="round" /></g><g class="saat-yelkovan"><line x1="60" y1="60" x2="60" y2="19" stroke="#9a6b38" stroke-width="3.5" stroke-linecap="round" /></g><g class="saat-saniye"><line x1="60" y1="69" x2="60" y2="15" stroke="#dc2626" stroke-width="2" stroke-linecap="round" /></g><circle cx="60" cy="60" r="4.5" fill="#5c3a16" /></svg><span class="zaman-etiket">{html.escape(t["label_fast_clock"])}</span></div><div class="zaman-kutu"><svg class="kum-saati-svg" viewBox="0 0 128 176" role="img" aria-label="{html.escape(t["aria_hourglass"])}"><defs><linearGradient id="kumRengi" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#e5b869" /><stop offset="100%" stop-color="#9a6b38" /></linearGradient></defs><rect x="14" y="8" width="100" height="14" rx="5" fill="#8c5e2b" stroke="#c9a66b" stroke-width="2" /><rect x="14" y="154" width="100" height="14" rx="5" fill="#8c5e2b" stroke="#c9a66b" stroke-width="2" /><path d="M26 22 H102 C102 62, 74 78, 64 88 C74 98, 102 114, 102 154 H26 C26 114, 54 98, 64 88 C54 78, 26 62, 26 22 Z" fill="#fefcf7" fill-opacity="0.45" stroke="#7c5228" stroke-width="3" /><polygon class="ust-kum-poligon" points="34,32 94,32 64,84" fill="url(#kumRengi)" /><line class="kum-akisi" x1="64" y1="84" x2="64" y2="148" stroke="#b47b38" stroke-width="4" stroke-linecap="round" /><polygon class="alt-kum-poligon" points="32,148 96,148 64,114" fill="url(#kumRengi)" /></svg><span class="zaman-etiket">{html.escape(t["label_hourglass"])}</span></div></div></div>',
+        f'<div class="kum-saati-banner"><div class="kum-saati-metin"><p>{html.escape(t["banner_text"])}</p></div><div class="zaman-ikilisi" aria-label="{html.escape(t["aria_time_pair"])}"><div class="zaman-kutu"><svg class="hizli-saat-svg" viewBox="0 0 120 120" role="img" aria-label="{html.escape(t["aria_fast_clock"])}"><defs><radialGradient id="saatKadran" cx="40%" cy="35%" r="65%"><stop offset="0%" stop-color="#fffdf8" /><stop offset="100%" stop-color="#efe3cb" /></radialGradient></defs><circle cx="60" cy="60" r="54" fill="url(#saatKadran)" stroke="#8c5e2b" stroke-width="4" /><circle cx="60" cy="60" r="46" fill="none" stroke="#c9a66b" stroke-width="1.5" stroke-dasharray="3 6" /><g class="saat-akrep"><line x1="60" y1="60" x2="60" y2="33" stroke="#5c3a16" stroke-width="5" stroke-linecap="round" /></g><g class="saat-yelkovan"><line x1="60" y1="60" x2="60" y2="19" stroke="#9a6b38" stroke-width="3.5" stroke-linecap="round" /></g><g class="saat-saniye"><line x1="60" y1="69" x2="60" y2="15" stroke="#dc2626" stroke-width="2" stroke-linecap="round" /></g><circle cx="60" cy="60" r="4.5" fill="#5c3a16" /></svg><span class="zaman-etiket">{html.escape(t["label_fast_clock"])}</span></div><div class="zaman-kutu"><svg class="kum-saati-svg" viewBox="0 0 128 176" role="img" aria-label="{html.escape(t["aria_hourglass"])}"><defs><linearGradient id="kumRengi" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#e5b869" /><stop offset="100%" stop-color="#9a6b38" /></linearGradient></defs><rect x="14" y="8" width="100" height="14" rx="5" fill="#8c5e2b" stroke="#c9a66b" stroke-width="2" /><rect x="14" y="154" width="100" height="14" rx="5" fill="#8c5e2b" stroke="#c9a66b" stroke-width="2" /><path d="M26 22 H102 C102 62, 74 78, 64 88 C74 98, 102 114, 102 154 H26 C26 114, 54 98, 64 88 C54 78, 26 62, 26 22 Z" fill="#fefcf7" fill-opacity="0.45" stroke="#7c5228" stroke-width="3" /><polygon class="ust-kum-poligon" points="34,32 94,32 64,84" fill="url(#kumRengi)" /><line class="kum-akisi" x1="64" y1="84" x2="64" y2="148" stroke="#b47b38" stroke-width="4" stroke-linecap="round" /><polygon class="alt-kum-poligon" points="32,148 96,148 64,114" fill="url(#kumRengi)" /></svg><span class="zaman-etiket">{html.escape(t["label_hourglass"])}</span></div></div></div>',
         unsafe_allow_html=True,
     )
 
@@ -377,46 +379,13 @@ def buyuk_kum_saati_bandi(t: Dict[str, Any]) -> None:
 def hadis_kayan_yazi_bandi(t: Dict[str, Any]) -> None:
     parcalar = "".join(
         f'<span class="hadis-marquee-item">⚡ {html.escape(tr_upper(metin))} '
-        f'({html.escape(tr_upper(t["source_label"]))}: {html.escape(kaynak)})</span>'
+        f'({html.escape(tr_upper(t["source_label"]))}: {html.escape(tr_upper(kaynak))})</span>'
         for _, metin, kaynak in HADISLER_DATA
     )
     st.markdown(
         f'<div class="hadis-marquee-wrap"><div class="hadis-marquee-track">{parcalar}{parcalar}</div></div>',
         unsafe_allow_html=True,
     )
-
-
-def modul_secim_cubugu(
-    bolumler: Sequence[Dict[str, str]],
-    baslik: str,
-    anahtar: str = "yilbasi_modul_secim",
-    mobil_sutun: int = 2,
-) -> int:
-    if not bolumler:
-        return 0
-    k_aktif = f"{anahtar}_aktif_idx"
-    if k_aktif not in st.session_state:
-        st.session_state[k_aktif] = 0
-    sutun_sayisi = max(1, min(mobil_sutun, len(bolumler)))
-    with st.container(border=True):
-        st.markdown(f"**{html.escape(tr_upper(baslik))}**")
-        for baslangic in range(0, len(bolumler), sutun_sayisi):
-            satir = bolumler[baslangic : baslangic + sutun_sayisi]
-            cols = st.columns(len(satir))
-            for offset, b in enumerate(satir):
-                idx = baslangic + offset
-                secili = st.session_state[k_aktif] == idx
-                with cols[offset]:
-                    if st.button(
-                        f"{'● ' if secili else ''}{tr_upper(b['ad'])}",
-                        key=f"{anahtar}_btn_{idx}",
-                        type="primary" if secili else "secondary",
-                        use_container_width=True,
-                    ):
-                        st.session_state[k_aktif] = idx
-                        st.rerun()
-    st.divider()
-    return int(st.session_state[k_aktif])
 
 
 def mod_neden_kutlanmamali(t: Dict[str, Any]) -> None:
@@ -486,18 +455,54 @@ MODUL_HARITASI: Dict[int, Callable[[Dict[str, Any]], None]] = {
 }
 
 
+def modul_ac(index: int) -> None:
+    st.session_state["aktif_modul_idx"] = index
+
+
+def ana_sayfaya_don() -> None:
+    st.session_state["aktif_modul_idx"] = None
+
+
 def main() -> None:
     t = UI_TEXT
     st.title(t["app_title"])
 
-    bolum_meta = [{"id": f"bolum-{i + 1}", "ad": ad} for i, ad in enumerate(t["menu_options"])]
+    if "aktif_modul_idx" not in st.session_state:
+        st.session_state["aktif_modul_idx"] = None
+
     buyuk_kum_saati_bandi(t)
     hadis_kayan_yazi_bandi(t)
 
-    secili_idx = modul_secim_cubugu(bolum_meta, baslik=t["modules_heading"])
-    st.markdown(f'<div id="{html.escape(bolum_meta[secili_idx]["id"])}"></div>', unsafe_allow_html=True)
+    aktif_idx = st.session_state["aktif_modul_idx"]
 
-    MODUL_HARITASI.get(secili_idx, mod_neden_kutlanmamali)(t)
+    if aktif_idx is None:
+        menu_options = t["menu_options"]
+        with st.container(border=True):
+            st.markdown(f"**{html.escape(tr_upper(t['modules_heading']))}**")
+            for baslangic in range(0, len(menu_options), 2):
+                satir = menu_options[baslangic : baslangic + 2]
+                cols = st.columns(len(satir))
+                for offset, ad in enumerate(satir):
+                    idx = baslangic + offset
+                    with cols[offset]:
+                        st.button(
+                            tr_upper(ad),
+                            key=f"yilbasi_modul_secim_btn_{idx}",
+                            on_click=modul_ac,
+                            args=(idx,),
+                            use_container_width=True,
+                        )
+    else:
+        bolum_id = f"bolum-{aktif_idx + 1}"
+        st.markdown(f'<div id="{html.escape(bolum_id)}"></div>', unsafe_allow_html=True)
+        MODUL_HARITASI.get(aktif_idx, mod_neden_kutlanmamali)(t)
+
+        st.button(
+            "🏠 ANA SAYFA",
+            key="ana_sayfa_don_btn",
+            on_click=ana_sayfaya_don,
+            use_container_width=True,
+        )
 
     st.divider()
     st.caption(tr_upper(t["info_note"]))

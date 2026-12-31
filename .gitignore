@@ -1,39 +1,110 @@
-﻿# Sanal ortamlar ve Python önbellekleri
+﻿# ==========================================
+# Python & Sanal Ortamlar
+# ==========================================
 .venv/
 venv/
 env/
+ENV/
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
+*.pyd
+.Python
+
+# Test, kod kalitesi ve kapsam çıktıları
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# Dağıtım ve paketleme artıkları
 *.egg-info/
-dist/
-build/
+.installed.cfg
+*.egg
+*.whl
+*.manifest
 
-# Streamlit gizli anahtarları ve yerel ayarları
+# ==========================================
+# Gizli Anahtarlar, Sertifikalar ve Yerel Ayarlar
+# ==========================================
 .streamlit/secrets.toml
+.env
+.env.*
+*.env
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.jks
+*.keystore
 
-# Veritabanları ve geçici dosyalar
+# ==========================================
+# Veritabanları ve Yerel Veri Önbellekleri
+# ==========================================
 *.db
+*.sqlite
+*.sqlite3
 *.db-journal
 *.db-wal
 *.db-shm
-*.sqlite
-*.sqlite3
+*.mdb
+*.accdb
 
-# Windows / IDE / başlatıcı dosyaları
+# ==========================================
+# Yerel Başlatıcılar, Loglar ve Geçici Dosyalar
+# ==========================================
 *.bat
-.vscode/
-.idea/
-Thumbs.db
-desktop.ini
+*.ps1
+*.log
+logs/
 *.tmp
 *.temp
-*.log
+*.bak
+*.swp
+*.swo
+*~
 
-# Üretilen belge / tablo çıktıları
-*.pdf
-*.docx
-*.xlsx
-*.xls
-*.csv
+# ==========================================
+# Derleme ve Paketleme Çıktıları (PyInstaller / Flet)
+# ==========================================
+build/
+dist/
+*.spec
+*.exe
+*.apk
+*.aab
+*.ipa
+*.zip
+*.rar
+*.7z
+
+# ==========================================
+# Ofis ve Belge Kilit / Geçici Dosyaları
+# ==========================================
+~$*
+*.~lock.*
+
+# ==========================================
+# Jupyter / Veri Bilimi Not Defterleri
+# ==========================================
+.ipynb_checkpoints/
+
+# ==========================================
+# IDE ve İşletim Sistemi Dosyaları
+# ==========================================
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+.DS_Store
